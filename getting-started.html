@@ -401,6 +401,24 @@
                 document.getElementById(tab.dataset.tab).classList.add('active');
             });
         });
+
+        document.querySelectorAll('.step').forEach(step => {
+            const options = step.querySelectorAll('.option');
+            const codeBlock = step.querySelector('.card .code-block');
+            if (options.length === 0 || !codeBlock) return;
+
+            options.forEach(option => {
+                option.addEventListener('click', () => {
+                    options.forEach(o => o.classList.remove('recommended'));
+                    option.classList.add('recommended');
+
+                    const name = option.querySelector('.option-name').textContent;
+                    const currentCmd = codeBlock.textContent;
+                    const newCmd = currentCmd.replace(/\S+$/, name);
+                    codeBlock.textContent = newCmd;
+                });
+            });
+        });
     </script>
 </body>
 </html>
